@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animation Movies</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #12001f, #1a0033, #2b004f);
+      color: #fff;
+      text-align: center;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle, #ff6ec7aa 0 1px, transparent 2px),
+        radial-gradient(circle, #6efff3aa 0 1px, transparent 2px),
+        radial-gradient(circle, #ffd6f9aa 0 1px, transparent 2px);
+      background-size: 120px 120px;
+      filter: blur(0.6px);
+      animation: sparkle 6s infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+      100% { opacity: 0.5; }
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 3em;
+      color: #ff6ec7;
+    }
+
+    .description {
+      max-width: 600px;
+      margin: 20px auto;
+      font-size: 1.2em;
+      color: #ffdddd;
+    }
+
+    h2 {
+      margin-top: 40px;
+      color: #6efff3;
+    }
+
+    .posters {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .poster-card {
+      width: 300px;
+      padding: 15px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 20px rgba(255, 110, 199, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .poster-card:hover {
+      transform: scale(1.06);
+    }
+
+    .poster-card img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .poster-card h3 {
+      margin: 12px 0 8px;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      color: #b3ffff;
+    }
+
+    .poster-card p {
+      font-size: 1em;
+      color: #e6e6ff;
+    }
+
+    .back-button {
+      margin-top: 50px;
+    }
+
+    .back-button a {
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #ff6ec7, #6efff3);
+      color: #000;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .back-button a:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 15px #ff6ec7, 0 0 20px #6efff3;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Animation Movies🏯🗾</h1>
+
+  <p class="description">
+    Animation movies bring stories to life through stunning visuals,
+    creativity, and imagination. They can be emotional, adventurous,
+    inspiring, and enjoyable for all ages.
+  </p>
+
+  <h2>Recommendations</h2>
+
+  <div class="posters">
+
+    <a href="animation1.html">
+      <div class="poster-card">
+        <img src="images/ltap.jpg" alt="Love Through A Prism" height="430">
+        <h3>Love Through A Prism</h3>
+        <p>
+          A beautifully animated film that explores emotions, dreams,
+          and human connections through artistic storytelling.
+        </p>
+      </div>
+    </a>
+
+    <a href="animation2.html">
+      <div class="poster-card">
+        <img src="images/the-wind-rises.jpg" alt="The Wind Rises">
+        <h3>The Wind Rises</h3>
+        <p>
+          A visually stunning animated movie that tells a heartfelt story
+          about passion, creativity, and the cost of following one’s dreams.
+        </p>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="back-button">
+    <a href="index.html">← Back to Genres</a>
+</div>
+
+</body>
+</html>

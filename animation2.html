@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Through A Prism</title>
+<link rel="icon" type="image/png" href="images/the-wind-rises-icon.jpg">
+<style>
+  body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #61addc, #94d6ff, #3f94d1, #2de0e0);
+      background-size: 300% 300%;
+      animation: bgMove 16s infinite linear;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #033;
+    }
+
+   @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .movie-container {
+      display: flex;
+      max-width: 1100px;
+      gap: 40px;
+      margin: 60px auto;
+      flex-wrap: wrap;
+    }
+
+    /* LEFT */
+    .left-column {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .poster img {
+      width: 260px;
+      border-radius: 18px;
+      box-shadow: 0 0 25px rgba(19, 102, 255, 0.6);
+    }
+
+    .info h1 {
+      margin-top: 20px;
+      color: rgb(16, 113, 169);
+    }
+
+    .info p {
+      line-height: 1.6;
+      font-size: 1.05em;
+    }
+
+   /* Decorative image */
+    .decorative-image img {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 18px;
+      box-shadow: 0 0 20px rgba(0, 29, 65, 0.5);
+    }
+
+   /* RIGHT */
+    .right-column {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }   
+
+    .movie-video {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(23, 44, 204, 0.6);
+    }
+
+    .video-credit {
+      font-size: 0.9em;
+      color: #2b0033;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+
+    .related-song-text {
+      margin: 15px 0 5px;
+    }
+
+    .movie-audio {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* CAST */
+    .cast-section {
+      margin-top: 30px;
+    }
+
+    .cast-section h2 {
+      color: rgb(2, 255, 251);
+      margin-bottom: 20px;
+    }
+
+    .cast {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }  
+
+    .cast-card {
+      width: 150px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 15px;
+      padding: 12px;
+      box-shadow: 0 0 15px rgba(0, 200, 150, 0.4);
+      transition: transform 0.3s;
+      height: 200px;
+    }
+
+    .cast-card:hover {
+      transform: scale(1.07);
+    }
+
+    .cast-card img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .cast-card h4 {
+      margin: 6px 0 0;
+      color: rgb(0, 70, 139);
+    }
+
+    /* Floating watermelon stars */
+    .emoji {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .emoji span {
+      position: absolute;
+      font-size: 26px;
+      opacity: 1.0;
+      animation: floatEmoji 12s infinite ease-in-out;
+      filter: drop-shadow(0 0 8px rgb(181, 215, 255));
+    }
+
+    /* Different positions & delays */
+    .emoji span:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .emoji span:nth-child(2) { left: 25%; animation-delay: 3s; font-size: 22px; }
+    .emoji span:nth-child(3) { left: 45%; animation-delay: 6s; }
+    .emoji span:nth-child(4) { left: 65%; animation-delay: 1.5s; font-size: 20px; }
+    .emoji span:nth-child(5) { left: 80%; animation-delay: 4.5s; }
+    .emoji span:nth-child(6) { left: 90%; animation-delay: 2s; font-size: 18px; }
+
+    /* Floating animation */
+    @keyframes floatEmoji {
+        0% {
+            bottom: -10%;
+            transform: translateX(0) scale(1);
+            opacity: 0;
+        }
+        20% {
+            opacity: 1.0;
+        }
+        50% {
+            transform: translateX(20px) scale(1.1);
+        }
+        100% {
+            bottom: 110%;
+            transform: translateX(-20px) scale(1);
+            opacity: 0;
+        }
+    }
+
+    /* Keep content above stars */
+    .buttons {
+      position: relative;
+      z-index: 2;
+    }
+
+    .buttons a {
+      text-decoration: none;
+      padding: 12px 25px;
+      margin: 0 10px;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #61a0ef, #296bbb);
+      color: #000;
+      font-weight: bold;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .buttons a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #c0fbff, 0 0 30px #1f9aff;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="emoji">
+  <span>🎐</span>
+  <span>🛩️</span>
+  <span>🍃</span>
+  <span>🎨</span>
+  <span>☁️</span>
+  <span>🍃</span>
+</div>
+
+<div class="movie-container">
+
+  <!-- LEFT COLUMN -->
+  <div class="left-column">
+    <div class="poster">
+      <img src="images/the-wind-rises.jpg" alt="The Wind Rises">
+    </div>
+
+    <div class="info">
+      <h1>The Wind Rises</h1>
+      <p>
+        <strong>Movie overview:</strong><br>
+        <em>The Wind Rises</em> is a touching animated film about dreams, passion,
+        and the price of following one's goal.It follows a young man who wants
+        to design airplanes while facing love, loss, and reality.
+      </p>
+
+      <p>
+        <strong>Why you should watch it:</strong><br>
+        This movie is perfect if you like calm, emotional stories with beautiful
+        animation. It teaches about ambition, love, and choosing what truly matters in life.
+        Kindly Reminder (Please bring a tissue box beside you when watching)
+      </p>
+    </div>
+
+    <!-- EXTRA IMAGE -->
+    <div class="decorative-image">
+      <img src="images/the-wind-rises1.jpg" alt="Drama Scene">
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="right-column">
+    <video class="movie-video" controls>
+      <source src="videos/the-wind-rises.mp4" type="video/mp4">
+    </video>
+
+    <p class="video-credit">
+      🎬 Video Credit:
+       <a href="https://www.tiktok.com/@wcsuxz_" target="_blank">
+         @wcsuxz_
+      </a>
+    </p>
+
+
+    <p class="related-song-text"><strong>Relatable Songs:</strong> Made In Japan - Buck Owens</p>
+    <audio class="movie-audio" controls>
+      <source src="audios/made-in-japan.mp3" type="audio/mpeg">
+    </audio>
+
+    <p class="related-song-text"><strong>My Love Mine All Mine - Mitski</p>
+    <audio class="movie-audio" controls>
+      <source src="audios/my-love-mine-all-mine.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="cast-section">
+      <h2>Main Cast</h2>
+      <div class="cast">
+        <div class="cast-card">
+          <img src="images/naoko-satomi.jpg">
+          <h4>Naoko Satomi</h4>
+        </div>
+        <div class="cast-card">
+          <img src="images/jiro-horikoshi.jpg">
+          <h4>Jiro Horikoshi</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="buttons" style="margin-top: 10px; text-align: center;">
+  <a href="animation.html">← Back</a>
+</div>
+
+</body>
+</html>
